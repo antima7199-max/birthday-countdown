@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aadi’s Birthday Countdown 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+h1, h2 {
+    color: white;
+    text-align: center;
+}
+
+.container {
+    background: rgba(255,255,255,0.25);
+    padding: 25px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255,255,255,0.5);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.time {
+    background: white;
+    color: #ff4b6e;
+    padding: 12px;
+    border-radius: 15px;
+    width: 70px;
+    font-size: 1.2em;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+    100% {transform: scale(1);}
+}
+
+/* ❤️ Quotes */
+.quote {
+    color: white;
+    font-size: 1.2em;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* 🖼 Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+}
+
+/* 🎥 Video */
+video {
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 15px;
+}
+
+/* 💖 Button */
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4b6e;
+    color: white;
+    font-size: 1em;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎂 COUNTDOWN SECTION -->
+<section>
+    <div class="container">
+        <h1>🎉 Aadi’s Birthday Countdown 🎂</h1>
+        <p style="color:white;">Waiting for the most special soul 💕</p>
+
+        <div class="countdown">
+            <div class="time" id="days">00</div>
+            <div class="time" id="hours">00</div>
+            <div class="time" id="minutes">00</div>
+            <div class="time" id="seconds">00</div>
+        </div>
+
+        <div class="quote" id="quote">
+            Every second brings me closer to celebrating YOU, Aadi 💖
+        </div>
+    </div>
+</section>
+
+<!-- 🖼 PHOTO GALLERY -->
+<section>
+    <h2>📸 Memories With You</h2>
+    <div class="container">
+        <div class="gallery">
+            <img src="https://picsum.photos/300?1">
+            <img src="https://picsum.photos/300?2">
+            <img src="https://picsum.photos/300?3">
+            <img src="https://picsum.photos/300?4">
+        </div>
+        <p style="color:white; margin-top:10px;">
+            Every picture holds a heartbeat of us 💞
+        </p>
+    </div>
+</section>
+
+<!-- 🎥 VIDEO MESSAGE -->
+<section>
+    <h2>🎥 A Message For You</h2>
+    <div class="container">
+        <video controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4">
+        </video>
+        <p style="color:white;">
+            Press play and feel how loved you are 💕
+        </p>
+    </div>
+</section>
+
+<!-- 🎁 FINAL SURPRISE -->
+<section>
+    <div class="container">
+        <h1>🎁 For You, Aadi 💖</h1>
+        <p style="color:white; font-size:1.2em;">
+            You are not just getting older,<br>
+            you are getting more loved,<br>
+            more cherished,<br>
+            and more unforgettable every year 💫
+        </p>
+    </div>
+</section>
+
+<script>
+// 🎂 Aadi’s Birthday (30 December)
+const birthday = new Date("2025-12-30T00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = birthday - now;
+
+    if (diff <= 0) {
+        document.body.innerHTML =
+        "<h1 style='color:white;text-align:center;margin-top:40vh;'>🎉 HAPPY BIRTHDAY AADI 💖🎂<br>You are my forever favorite 💕</h1>";
+        return;
+    }
+
+    document.getElementById("days").innerHTML =
+        Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").innerHTML =
+        Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById("minutes").innerHTML =
+        Math.floor((diff / (1000 * 60)) % 60);
+    document.getElementById("seconds").innerHTML =
+        Math.floor((diff / 1000) % 60);
+}, 1000);
+
+// 💬 Quotes for Aadi
+const quotes = [
+    "Aadi, you make every ordinary day magical 💖",
+    "Counting moments until I celebrate YOU 🎉",
+    "Your smile is my favorite countdown 😍",
+    "You are the best reason to believe in love 💕",
+    "Every second leads me closer to your birthday 💫"
+];
+
+let i = 0;
+setInterval(() => {
+    document.getElementById("quote").innerHTML = quotes[i];
+    i = (i + 1) % quotes.length;
+}, 3000);
+</script>
+
+</body>
+</html>
